@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Ansible
+*.retry
+.ansible/
+
+# Secrets & Reports
+.env
+.env.*
+*.vault
+reports/
+.DS_Store

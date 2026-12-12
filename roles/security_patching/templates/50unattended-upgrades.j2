@@ -1,0 +1,7 @@
+// Unattended Security Upgrades (Managed by Ansible)
+Unattended-Upgrade::Allowed-Origins {
+    "${distro_id}:${distro_codename}-security";
+};
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+Unattended-Upgrade::Automatic-Reboot "{{ 'true' if security_patching_auto_reboot else 'false' }}";
+Unattended-Upgrade::Automatic-Reboot-Time "{{ security_patching_reboot_time }}";

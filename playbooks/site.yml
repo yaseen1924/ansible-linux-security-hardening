@@ -1,0 +1,17 @@
+---
+- name: Apply CIS-aligned Linux security hardening baselines
+  hosts: hardened_linux
+  become: true
+  gather_facts: true
+
+  roles:
+    - role: ssh_hardening
+      tags: [ssh, cis]
+    - role: firewall_ufw
+      tags: [firewall, cis]
+    - role: sysctl_hardening
+      tags: [sysctl, kernel, cis]
+    - role: auditd_logging
+      tags: [auditd, logging, cis]
+    - role: security_patching
+      tags: [patching, cis]

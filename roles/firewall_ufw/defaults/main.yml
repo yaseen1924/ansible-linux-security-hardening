@@ -1,0 +1,6 @@
+---
+ufw_default_incoming: deny
+ufw_default_outgoing: allow
+ufw_allowed_tcp_ports:
+  - 22
+  - 443

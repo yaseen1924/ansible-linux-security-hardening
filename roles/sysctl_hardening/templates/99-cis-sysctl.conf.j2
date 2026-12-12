@@ -1,0 +1,4 @@
+# CIS Kernel & Network Sysctl Hardening (Managed by Ansible)
+{% for key, val in sysctl_hardening_params.items() %}
+{{ key }} = {{ val }}
+{% endfor %}

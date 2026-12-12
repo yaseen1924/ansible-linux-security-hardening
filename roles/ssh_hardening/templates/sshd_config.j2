@@ -1,0 +1,15 @@
+# CIS-Aligned OpenSSH Server Configuration (Managed by Ansible)
+Port {{ ssh_port }}
+Protocol 2
+PermitRootLogin {{ ssh_permit_root_login }}
+PasswordAuthentication {{ ssh_password_authentication }}
+PubkeyAuthentication yes
+PermitEmptyPasswords no
+ChallengeResponseAuthentication no
+X11Forwarding no
+AllowTcpForwarding no
+MaxAuthTries {{ ssh_max_auth_tries }}
+ClientAliveInterval {{ ssh_client_alive_interval }}
+ClientAliveCountMax {{ ssh_client_alive_count_max }}
+UsePAM yes
+AllowUsers {{ ssh_allowed_users | join(' ') }}

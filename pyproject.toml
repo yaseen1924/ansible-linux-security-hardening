@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ansible-linux-security-hardening"
+version = "1.0.0"
+description = "CIS-aligned Ansible roles for Linux server hardening (SSH, UFW, auditd, sysctl, patching) with a Python compliance validator."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "PyYAML>=6.0.1",
+    "Jinja2>=3.1.2",
+]
+
+[project.scripts]
+ansible-audit = "ansible_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

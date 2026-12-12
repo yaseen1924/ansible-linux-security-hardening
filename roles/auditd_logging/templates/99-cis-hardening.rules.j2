@@ -1,0 +1,9 @@
+# CIS Linux Auditd Rules (Managed by Ansible)
+-w /etc/passwd -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/sudoers -p wa -k scope
+-w /etc/ssh/sshd_config -p wa -k sshd_config
+-w /var/log/auth.log -p wa -k logins
+-a always,exit -F arch=b64 -S execve -C uid!=euid -F euid=0 -k privileged_exec
+-e 2

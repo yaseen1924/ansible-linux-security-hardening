@@ -1,0 +1,3 @@
+---
+security_patching_auto_reboot: false
+security_patching_reboot_time: "03:00"

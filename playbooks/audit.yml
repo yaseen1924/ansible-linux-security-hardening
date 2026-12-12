@@ -1,0 +1,20 @@
+---
+- name: Read-only security configuration verification across Linux hosts
+  hosts: hardened_linux
+  become: true
+  gather_facts: true
+  check_mode: true
+
+  tasks:
+    - name: Verify sshd configuration syntax
+      ansible.builtin.command:
+        cmd: sshd -t
+      changed_when: false
+
+    - name: Check UFW firewall status
+      ansible.builtin.command:
+        cmd: ufw status verbose
+      changed_when: false
+
+    - name: Check auditd service state
+      ansible.builtin.service_facts:

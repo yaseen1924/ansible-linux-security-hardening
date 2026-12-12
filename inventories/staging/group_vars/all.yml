@@ -1,0 +1,10 @@
+---
+env_name: staging
+ssh_port: 22
+ssh_allowed_users:
+  - deploy
+  - secops
+ufw_allowed_tcp_ports:
+  - 22
+  - 443
+security_patching_auto_reboot: false
