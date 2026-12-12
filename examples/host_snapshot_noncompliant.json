@@ -1,0 +1,25 @@
+{
+  "hostname": "legacy-vm-09.example.internal",
+  "sshd": {
+    "PermitRootLogin": "yes",
+    "PasswordAuthentication": "yes",
+    "MaxAuthTries": 6
+  },
+  "ufw": {
+    "enabled": false,
+    "default_incoming": "allow"
+  },
+  "sysctl": {
+    "net.ipv4.ip_forward": 1,
+    "net.ipv4.tcp_syncookies": 0,
+    "kernel.randomize_va_space": 0
+  },
+  "auditd": {
+    "service_active": false,
+    "cis_rules_loaded": 0
+  },
+  "patching": {
+    "unattended_upgrades_enabled": false,
+    "pending_security_updates": 12
+  }
+}

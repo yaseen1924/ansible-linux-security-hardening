@@ -1,0 +1,25 @@
+{
+  "hostname": "app-prd-01.example.internal",
+  "sshd": {
+    "PermitRootLogin": "no",
+    "PasswordAuthentication": "no",
+    "MaxAuthTries": 3
+  },
+  "ufw": {
+    "enabled": true,
+    "default_incoming": "deny"
+  },
+  "sysctl": {
+    "net.ipv4.ip_forward": 0,
+    "net.ipv4.tcp_syncookies": 1,
+    "kernel.randomize_va_space": 2
+  },
+  "auditd": {
+    "service_active": true,
+    "cis_rules_loaded": 8
+  },
+  "patching": {
+    "unattended_upgrades_enabled": true,
+    "pending_security_updates": 0
+  }
+}
