@@ -1,0 +1,46 @@
+name: CI Validation & Ansible Syntax Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-and-ansible-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies and ansible-core
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+          pip install ansible-core
+          ansible-galaxy collection install community.general
+
+      - name: Run Ruff lint checks
+        run: ruff check src tests
+
+      - name: Run pytest suite
+        run: pytest -v
+
+      - name: Validate Ansible repository & host compliance CLI
+        run: |
+          python -m ansible_audit check-repo . --strict
+          python -m ansible_audit audit-host examples/host_snapshot_compliant.json --strict
+
+      - name: Run ansible-playbook syntax checks
+        run: |
+          ansible-playbook -i inventories/staging/hosts.ini playbooks/site.yml --syntax-check
+          ansible-playbook -i inventories/production/hosts.ini playbooks/audit.yml --syntax-check
